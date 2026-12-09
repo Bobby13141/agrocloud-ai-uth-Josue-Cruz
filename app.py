@@ -12,7 +12,7 @@ st.set_page_config(
 
 @st.cache_resource
 def cargar_recursos():
-    modelo = tf.keras.models.load_model("modelo.keras")
+    modelo = tf.keras.models.load_model("modelo.keras", compile=False)
     with open("clases.json", "r", encoding="utf-8") as f:
         clases = json.load(f)
     return modelo, clases
